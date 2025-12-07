@@ -6,6 +6,7 @@ import SignUp from "../pages/SignUp/SignUp";
 import BookService from "../pages/BookService/BookService";
 import Bookings from "../pages/Bookings/Bookings";
 import PrivateRoute from "./PrivateRoute";
+import About from "../pages/Home/About/About";
 
 const router = createBrowserRouter([
     {
@@ -32,6 +33,10 @@ const router = createBrowserRouter([
         {
           path: 'bookings', 
           element: <PrivateRoute><Bookings></Bookings></PrivateRoute>
+        },
+        {
+          path:'about',
+          element:<About></About>
         }
       ]
     },

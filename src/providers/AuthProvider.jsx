@@ -1,6 +1,7 @@
 import { createContext, useEffect, useState } from "react";
 import { createUserWithEmailAndPassword, getAuth, onAuthStateChanged, signInWithEmailAndPassword, signOut } from "firebase/auth";
 import app from "../firebase/firebase.config";
+import axios from "axios";
 
 export const AuthContext = createContext();
 const auth = getAuth(app);
@@ -26,9 +27,30 @@ const AuthProvider = ({ children }) => {
 
     useEffect(() => {
         const unsubscribe = onAuthStateChanged(auth, currentUser => {
+            const userEmail = currentUser?.email || user?.email
+             const loginuseremail = {email: userEmail}
             setUser(currentUser);
+        
             console.log('current user', currentUser);
             setLoading(false);
+            if(currentUser){
+               
+                axios.post('http://localhost:5000/jwt',loginuseremail,{
+                    withCredentials:true }
+                   .then(res => {
+                    console.log('token respone',res.data)
+                   })
+                )
+            }
+            else{
+                axios.post('http://localhost:5000/logout',loginuseremail,{
+                    withCredentials:true }
+                   .then(res => {
+                    console.log(res.data)
+                   })
+                )
+
+            }
         });
         return () => {
             return unsubscribe();
